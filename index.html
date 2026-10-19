@@ -119,12 +119,6 @@ nav a[aria-current="page"]{border-color:var(--accent)}
 .contact .l i{display:block;width:48px;height:3px;background:var(--accent)}
 .contact h2{font-size:clamp(32px,4vw,42px)}
 .contact p{margin:0;color:var(--muted)}
-form{flex:1 1 360px;min-width:0;display:flex;flex-direction:column;gap:20px}
-.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
-label{display:flex;flex-direction:column;gap:8px;font-size:14px;font-weight:600;color:var(--navy)}
-input,textarea{padding:0 14px;border:1px solid var(--field-line);border-radius:2px;background:var(--field);color:var(--ink);font:inherit;font-weight:400;width:100%}
-input{height:48px} textarea{padding-block:12px;resize:vertical}
-#sent{margin:0;color:var(--accent-text);font-weight:600}
 footer{background:var(--deep);border-top:4px solid var(--accent);color:var(--deep-ink);padding-block:48px}
 .ft{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
 .ft b{display:block;font-family:var(--serif);font-size:24px;font-weight:400}
@@ -143,7 +137,6 @@ footer a{color:var(--deep-ink)} footer a:hover{color:var(--deep-ink);text-decora
   .pair img{height:200px}
   .slides{height:320px}
   .slides.big{height:340px}
-  .two{grid-template-columns:1fr}
   .proc.grid{grid-template-columns:1fr}
   .brand b{font-size:24px}
 }
@@ -234,14 +227,6 @@ footer a{color:var(--deep-ink)} footer a:hover{color:var(--deep-ink);text-decora
       <p>For inquiries about my available work, commissions or exhibitions.</p>
       <div>Instagram: <a class="link" href="https://www.instagram.com/wdays1/?hl=en" target="_blank" rel="noopener">@wdays1</a><br>Email: <a class="link" href="mailto:wdays4t@gmail.com">wdays4t@gmail.com</a></div>
     </div>
-    <form id="f">
-      <div class="two">
-        <label for="n">Name<input id="n" type="text" autocomplete="name"></label>
-        <label for="e">Email<input id="e" type="email" autocomplete="email"></label>
-      </div>
-      <label for="m">Message<textarea id="m" rows="6"></textarea></label>
-      <div class="row" style="margin:0;align-items:center"><button class="btn" type="submit">Send message</button><p id="sent" role="status" hidden></p></div>
-    </form>
   </div>
 </section>
 </main>
@@ -325,10 +310,5 @@ footer a{color:var(--deep-ink)} footer a:hover{color:var(--deep-ink);text-decora
     window.scrollTo(0,0);
   }
   window.addEventListener('hashchange',route); route();
-  document.getElementById('f').addEventListener('submit',function(e){
-    e.preventDefault();
-    var s=document.getElementById('sent'); s.hidden=false;
-    s.textContent='Contact form is not connected yet. Please use the email or Instagram listed here.';
-  });
 })();
 </script>
