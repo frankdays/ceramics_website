@@ -1,0 +1,314 @@
+<title>Days Designs</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@400;500;600;700&family=Caveat:wght@600;700&display=swap">
+<style>
+/* Layout: classic portfolio. Sticky header, four views switched by hash, navy ground with a single maroon accent. */
+:root{
+  --bg:#FFFFFF; --soft:#F4F3EF; --ink:#1B2233; --navy:#13294B; --muted:#4A5060; --line:#D9D6CF;
+  --accent:#0F3D2A; --on-accent:#FFFFFF; --deep:#2E5189; --deep-ink:#FFFFFF; --deep-muted:#D3DCEC;
+  --band:#3E69A5; --band-ink:#FFFFFF; --field:#FFFFFF; --field-line:#A9A49A; --btn:#13294B; --btn-ink:#FFFFFF;
+ 
+  --accent-text:#0F3D2A;
+  --serif:'Bodoni Moda',Georgia,serif; --sans:'Bodoni Moda',Georgia,serif; --script:'Caveat','Segoe Script',cursive;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0F1522; --soft:#151C2D; --ink:#E4E7EE; --navy:#DCE3F2; --muted:#A8B0C2; --line:#2A3348;
+  --accent:#7CC59A; --on-accent:#0A1F14; --deep:#0A0F1A; --deep-ink:#fff; --deep-muted:#9AA4BA;
+  --band:#1B2A4A; --band-ink:#E6E9F0; --field:#151C2D; --field-line:#4A5470; --btn:#DCE3F2; --btn-ink:#0F1522; --accent-text:#7CC59A; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0F1522; --soft:#151C2D; --ink:#E4E7EE; --navy:#DCE3F2; --muted:#A8B0C2; --line:#2A3348;
+  --accent:#7CC59A; --on-accent:#0A1F14; --deep:#0A0F1A; --deep-ink:#fff; --deep-muted:#9AA4BA;
+  --band:#1B2A4A; --band-ink:#E6E9F0; --field:#151C2D; --field-line:#4A5470; --btn:#DCE3F2; --btn-ink:#0F1522; --accent-text:#7CC59A; color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.6}
+a{color:var(--navy);text-decoration:none} a:hover{color:var(--accent-text)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+img{display:block;max-width:100%}
+.wrap{padding-inline:clamp(16px,5vw,64px)}
+h1,h2,h3{font-family:var(--serif);font-weight:400;color:var(--navy);margin:0;text-wrap:balance}
+.eyebrow{font-size:13px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--accent-text)}
+.ph{color:var(--muted);font-style:italic}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.hd{min-height:88px;display:flex;align-items:center;justify-content:space-between;gap:12px 32px;flex-wrap:wrap;padding-block:12px}
+.brand{display:flex;align-items:baseline;gap:14px}
+.brand img{height:52px;width:auto;display:block;align-self:center;mix-blend-mode:multiply}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .brand img{mix-blend-mode:normal;border-radius:8px}}
+:root[data-theme="dark"] .brand img{mix-blend-mode:normal;border-radius:8px}
+.brand b{font-family:var(--script);font-size:38px;font-weight:700;color:var(--navy)}
+.brand span{font-size:12px;font-weight:700;letter-spacing:.22em;color:var(--accent-text)}
+nav{display:flex;gap:clamp(16px,3vw,40px);font-size:16px;font-weight:600;flex-wrap:wrap}
+nav a{padding:6px 0;border-bottom:2px solid transparent;color:var(--navy)}
+nav a[aria-current="page"]{border-color:var(--accent)}
+.btn{display:inline-block;padding:15px 30px;background:var(--btn);color:var(--btn-ink);border:1px solid var(--btn);border-radius:2px;font:inherit;font-weight:600;font-size:16px;cursor:pointer}
+.btn:hover{color:var(--btn-ink);opacity:.9}
+.btn.ghost{background:transparent;color:var(--navy)} .btn.ghost:hover{color:var(--accent-text);opacity:1}
+.btn.acc{background:var(--accent);border-color:var(--accent);color:var(--on-accent)} .btn.acc:hover{color:var(--on-accent)}
+.view{display:none} .view.on{display:block}
+.hero{display:flex;gap:clamp(32px,6vw,72px);align-items:center;flex-wrap:wrap;padding-block:clamp(40px,6vw,72px) clamp(48px,7vw,88px)}
+.hero .txt{flex:1 1 380px;min-width:0;display:flex;flex-direction:column;gap:24px}
+.hero h1{font-size:clamp(38px,5.4vw,66px);line-height:1.05}
+.hero p{margin:0;font-size:19px;color:var(--muted);max-width:520px}
+.hero img{flex:0 1 500px;width:500px;aspect-ratio:500/580;object-fit:cover;object-position:50% 30%}
+.row{display:flex;gap:14px;flex-wrap:wrap;margin-top:8px}
+.band-soft{background:var(--soft);padding-block:clamp(48px,7vw,88px)}
+.sec-h{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;padding-bottom:20px;border-bottom:1px solid var(--line);margin-bottom:40px}
+.sec-h h2{font-size:clamp(32px,4vw,44px)}
+.sec-h a{font-weight:600;color:var(--accent-text)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:44px 32px}
+.card{display:flex;flex-direction:column;gap:14px;min-width:0}
+.card img{width:100%;height:360px;object-fit:cover;background:var(--soft)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+.pair img{width:100%;height:360px;object-fit:cover}
+.slides{position:relative;height:400px;background:var(--soft);overflow:hidden}
+.slides img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .35s}
+.slides img.on{opacity:1}
+.slides button{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--navy);font:inherit;font-size:24px;line-height:1;cursor:pointer;display:grid;place-items:center;padding:0 0 3px}
+.slides button:hover{color:var(--accent-text)}
+.slides .prev{left:12px}.slides .next{right:12px}
+.slides .dots{position:absolute;left:0;right:0;bottom:12px;display:flex;justify-content:center;gap:8px}
+.slides .dots i{width:9px;height:9px;border-radius:50%;background:var(--line);border:1px solid var(--muted)}
+.slides .dots i.on{background:var(--navy);border-color:var(--navy)}
+@media (prefers-reduced-motion:reduce){.slides img{transition:none}}
+.card[data-slug]{cursor:pointer}
+.card h3 a{color:inherit}
+.card[data-slug]:hover h3 a{color:var(--accent-text)}
+.slides.big{height:clamp(320px,70vh,620px)}
+.piece{padding-block:24px 96px;display:flex;flex-direction:column;gap:24px}
+.back{font-weight:600;color:var(--accent-text);align-self:flex-start}
+.pg{display:flex;gap:clamp(24px,5vw,64px);flex-wrap:wrap;align-items:flex-start}
+.pg .media{flex:1 1 480px;min-width:0}
+.pg .one{background:var(--soft)}
+.pg .one img{width:100%;max-height:clamp(320px,70vh,620px);object-fit:contain;margin-inline:auto}
+.info2{flex:0 1 340px;min-width:0;display:flex;flex-direction:column;gap:16px}
+.info2 h1{font-size:clamp(30px,4vw,44px);line-height:1.1}
+.info2 .meta{margin:0;color:var(--muted)}
+.pn{display:flex;flex-direction:column;gap:8px;margin-top:24px;padding-top:20px;border-top:1px solid var(--line);font-size:15px}
+#gal{grid-auto-flow:dense}
+.card h3{font-size:21px} .card small{display:block;font-size:14px;color:var(--muted)}
+.statement{background:var(--band);color:var(--band-ink);padding-block:clamp(48px,7vw,96px);display:flex;gap:clamp(24px,6vw,72px);flex-wrap:wrap}
+.statement .l{flex:0 1 320px;display:flex;flex-direction:column;gap:18px}
+.statement .l i{display:block;width:48px;height:3px;background:var(--accent)}
+.statement h2{color:#fff;font-size:clamp(30px,3.6vw,40px)}
+.statement p{flex:1 1 360px;min-width:0;margin:0;font-family:var(--serif);font-size:clamp(20px,2.2vw,25px);line-height:1.6}
+.avail{margin-block:clamp(40px,6vw,88px);padding:40px 48px;border:1px solid var(--line);border-top:3px solid var(--accent);display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+.avail h3{font-size:32px}
+.avail p{margin:6px 0 0;color:var(--muted)}
+.page-h{padding-block:clamp(40px,6vw,72px) 32px;display:flex;flex-direction:column;gap:16px}
+.page-h h1{font-size:clamp(42px,5vw,60px)}
+.page-h p{margin:0;font-size:18px;color:var(--muted);max-width:640px}
+.page-h.split{flex-direction:row;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap}
+.tabs{display:flex;flex-wrap:wrap;border-bottom:1px solid var(--line);margin-top:16px}
+.tabs button{min-height:48px;padding:0 22px;margin-bottom:-1px;background:transparent;border:0;border-bottom:2px solid transparent;font:inherit;font-size:16px;font-weight:600;color:var(--muted);cursor:pointer}
+.tabs button[aria-pressed="true"]{color:var(--accent-text);border-color:var(--accent)}
+.gal{padding-bottom:96px}
+.info{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px;margin-bottom:96px}
+.info>div{padding-top:20px;border-top:2px solid var(--navy);display:flex;flex-direction:column;gap:8px}
+.info h3{font-size:22px} .info p{margin:0;color:var(--muted)}
+.info a,.link{color:var(--accent-text);text-decoration:underline}
+.about{display:flex;gap:clamp(32px,6vw,80px);align-items:center;flex-wrap:wrap;padding-block:clamp(40px,6vw,80px) clamp(48px,7vw,96px)}
+.about img{flex:0 1 440px;width:440px;aspect-ratio:440/540;object-fit:cover;object-position:50% 30%}
+.about .txt{flex:1 1 380px;min-width:0;display:flex;flex-direction:column;gap:22px}
+.about h1{font-size:clamp(40px,5vw,58px);line-height:1.05}
+.about p{margin:0;color:var(--muted);font-size:18px;line-height:1.7}
+.rec{display:flex;flex-direction:column}
+.rec h4{margin:0;font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--navy);padding-bottom:10px;border-bottom:1px solid var(--line)}
+.rec div{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--line);font-size:16px}
+.rec span+span{color:var(--muted)}
+.proc img{width:100%;height:280px;object-fit:cover}
+.contact{padding-block:clamp(48px,7vw,96px);display:flex;gap:clamp(32px,6vw,80px);flex-wrap:wrap}
+.contact .l{flex:0 1 380px;display:flex;flex-direction:column;gap:18px;min-width:0}
+.contact .l i{display:block;width:48px;height:3px;background:var(--accent)}
+.contact h2{font-size:clamp(32px,4vw,42px)}
+.contact p{margin:0;color:var(--muted)}
+footer{background:var(--deep);border-top:4px solid var(--accent);color:var(--deep-ink);padding-block:48px}
+.ft{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.ft b{display:block;font-family:var(--serif);font-size:24px;font-weight:400}
+.ft small{font-size:14px;color:var(--deep-muted)}
+.ft div+div{display:flex;gap:32px;font-weight:600;font-size:15px}
+footer a{color:var(--deep-ink)} footer a:hover{color:var(--deep-ink);text-decoration:underline}
+@media (max-width:860px){
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .info{grid-template-columns:1fr;gap:28px}
+  .hero img,.about img{flex-basis:100%;width:100%}
+  .avail{padding:28px 24px}
+}
+@media (max-width:540px){
+  .grid{grid-template-columns:1fr}
+  .card img{height:300px}
+  .pair img{height:200px}
+  .slides{height:320px}
+  .slides.big{height:340px}
+  .proc.grid{grid-template-columns:1fr}
+  .brand b{font-size:24px}
+}
+</style>
+
+<header><div class="wrap hd">
+  <a class="brand" href="#home"><b>Days Designs</b><img src="images/logo.png" alt="Days Designs logo"></a>
+  <nav aria-label="Main">
+    <a href="#home" data-n="home">Home</a><a href="#gallery" data-n="gallery">Gallery</a><a href="#shop" data-n="shop">Shop</a><a href="#about" data-n="about">About &amp; Contact</a>
+  </nav>
+</div></header>
+
+<main>
+<!-- HOME -->
+<section class="view" id="v-home">
+  <div class="wrap hero">
+    <div class="txt">
+      <div class="eyebrow">Ceramic artist · Belmont Hill School, Class of 2027</div>
+      <h1>Clay, shaped for everyday life.</h1>
+      <p>Homemade Mugs, Bowls, Cups, etc.</p>
+      <div class="row"><a class="btn" href="#gallery">View the work</a><a class="btn ghost" href="https://daysdesignsart.etsy.com" target="_blank" rel="noopener">Shop on Etsy</a></div>
+    </div>
+  </div>
+  <div class="band-soft"><div class="wrap">
+    <div class="sec-h"><h2>Selected work</h2><a href="#gallery">View full gallery →</a></div>
+    <div class="grid">
+      <div class="card" data-slug="pitcher-with-matching-cups"><img src="images/pitcher-with-matching-cups.jpg" alt="Blue pitcher with a matching cup, carved wavy lines near the base" style="object-position:50% 65%"><div><h3><a href="#p-pitcher-with-matching-cups">Pitcher with matching cups</a></h3><small>Blue, carved lines, 2026</small></div></div>
+      <div class="card" data-slug="green-tableware-set"><img src="images/salad-bowl-and-side-bowl.jpg" alt="Large salad bowl and a smaller side bowl in a mottled teal-green glaze" style="object-position:50% 70%"><div><h3><a href="#p-green-tableware-set">Green tableware set</a></h3><small>Stoneware, green, 2026</small></div></div>
+      <div class="card" data-slug="travel-mug"><img src="images/c4da717e89732d2095762b63c4bd64c8.jpg" alt="Travel mug in a mottled blue glaze"><div><h3><a href="#p-travel-mug">Travel mug</a></h3><small>Blue, white inside, 2026</small></div></div>
+    </div>
+  </div></div>
+  <div class="wrap"><div class="avail">
+    <div><h3>Available work</h3><p>Some of my pieces are available for purchase through Etsy.</p></div>
+    <a class="btn acc" href="#shop">Visit the shop</a>
+  </div></div>
+</section>
+
+<!-- GALLERY -->
+<section class="view" id="v-gallery">
+  <div class="wrap page-h">
+    <div class="eyebrow">Portfolio</div>
+    <h1>Gallery</h1>
+    <div class="tabs" id="tabs"></div>
+  </div>
+  <div class="wrap gal"><div class="grid" id="gal"></div></div>
+</section>
+
+<!-- SHOP -->
+<section class="view" id="v-shop">
+  <div class="wrap page-h split">
+    <div style="display:flex;flex-direction:column;gap:16px">
+      <div class="eyebrow">Available work</div>
+      <h1>Shop</h1>
+      <p>Each piece I make is one of a kind. Purchases are completed securely through Etsy.</p>
+    </div>
+    <a class="btn" href="https://daysdesignsart.etsy.com" target="_blank" rel="noopener">Visit the Etsy shop ↗</a>
+  </div>
+  <div class="wrap" style="padding-top:48px"><div class="info">
+    <div><h3>Shipping</h3><p>I ship within a week of your order. <a class="link" href="#about">Get in touch</a> to organize personal pickup.</p></div>
+    <div><h3>Care</h3><p>Microwave and dishwasher safe. Everything I sell will be food safe unless it says otherwise.</p></div>
+  </div></div>
+</section>
+
+<!-- PIECE -->
+<section class="view" id="v-piece"><div class="wrap piece" id="piece-body"></div></section>
+
+<!-- ABOUT -->
+<section class="view" id="v-about">
+  <div class="wrap about">
+    <img src="images/5e22ce702cf842b3af808a02826efb1d.jpg" alt="Me in my ceramics studio apron">
+    <div class="txt">
+      <div class="eyebrow">About me</div>
+      <h1>Will Days</h1>
+      <p>I’m a senior at Belmont Hill School in Belmont, MA. I discovered ceramics through a required class, and it quickly became a hobby that takes up a large amount of my free time. I became the ceramics club leader during my sophomore year and continue learning and creating.</p>
+      <p>My work is primarily wheel-thrown, and I am currently learning new techniques, including glaze chemistry.</p>
+    </div>
+  </div>
+  <div class="band-soft"><div class="wrap">
+    <div class="sec-h"><h2>Process</h2></div>
+    <div class="grid proc">
+      <div class="card"><img src="images/creation.jpg" alt="Hands shaping the inside of a clay form on the wheel" style="object-position:55% 50%"><div><h3>Creation</h3></div></div>
+      <div class="card"><img src="images/3e8a7c157593af9613d6f6c58279e471.jpg" alt="Me shaping a bowl on the wheel"><div><h3>Shaping</h3></div></div>
+      <div class="card"><img src="images/in-the-studio.jpg" alt="Me in my apron laughing in the ceramics studio, with a wall of glaze test tiles behind me" style="object-position:60% 50%"><div><h3>In the studio</h3></div></div>
+    </div>
+  </div></div>
+  <div class="wrap contact" id="contact">
+    <div class="l"><i></i><h2>Contact</h2>
+      <p>For inquiries about my available work, commissions or exhibitions.</p>
+      <div>Instagram: <a class="link" href="https://www.instagram.com/wdays1/?hl=en" target="_blank" rel="noopener">@wdays1</a><br>Email: <a class="link" href="mailto:wdays4t@gmail.com">wdays4t@gmail.com</a></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap ft">
+  <div><b>Days Designs</b><small>Belmont, Massachusetts · © 2026</small></div>
+  <div><a href="https://www.instagram.com/wdays1/?hl=en" target="_blank" rel="noopener">Instagram</a><a href="https://daysdesignsart.etsy.com" target="_blank" rel="noopener">Etsy</a><a href="#about">Contact</a></div>
+</div></footer>
+
+<script>
+(function(){
+  var P=[
+    ['Green tableware set','Cups & bowls',['salad-bowl-and-side-bowl','place-set','four-matching-side-bowls','green-plates'],['Large salad bowl and a smaller side bowl in a mottled teal-green glaze','Blue-glazed plate, bowl and cup set with a fork, knife, spoon and napkin','Four matching side bowls in a mottled teal-green glaze','Two green speckled plates on stands'],'Stoneware, green, 2026','show'],
+    ['Green plates (4 total)','Plates','green-plates','Two green speckled plates on stands','Green, 2026'],
+    ['Dragon’s breath mugs','Mugs','dragons-breath-mugs','Two green mugs with red-purple streaks inside and out','Green with red inside, 2026'],
+    ['Pitcher with matching cups','Cups & bowls',['pitcher-with-matching-cups','5-matching-cups'],['Blue pitcher with a matching cup, carved wavy lines near the base','Five blue cups of matching size and glaze arranged in a group'],'Blue, carved lines, 2026','show'],
+    ['Marbled teapot with matching teacups','Cups & bowls',['marbled-teapot-and-teacups','marbled-teapot-open'],['Blue-gray marbled teapot with four matching teacups on a marble counter','Blue-gray marbled teapot with its lid off'],'Stoneware, 2026','show'],
+    ['Matching leaf-carved mugs','Mugs','matching-leaf-carved-mugs','Two blue mugs of different sizes, each carved with leaves','Blue, vary in size, 2026'],
+    ['Travel mug','Mugs','c4da717e89732d2095762b63c4bd64c8','Travel mug in a mottled blue glaze','Blue, white inside, 2026'],
+    ['Blue mug','Mugs','9f1bec7230d51bc025f9d196738118fa','Mug in a mottled blue glaze','Stoneware, 2026'],
+    ['Small dish','Cups & bowls','93b6f15dfa02f1bd1a03fe3fdc0d57c3','Small dish with a blue-violet glaze and spiral center','Stoneware, 2026'],
+    ['Mug with carved leaves','Mugs',['7f85b00a5acf4fdb8302d07a70ad2779','12e71e35249572700cc144947c7f8801'],['Mug with carved leaves under a cream glaze','Mug with carved leaves on its side showing the foot and maker’s mark'],'Stoneware, 2026'],
+    ['Red mug','Mugs','75e48403429501b9b97cd40240146d03','Mug with a speckled red and pink glaze','Stoneware, 2026'],
+    ['Pink mug','Mugs','07a5008e1a9830cba1135cd143406522','Mug in a soft speckled pink glaze','Stoneware, 2026'],
+    ['Bisque cups','Cups & bowls','f6a41af6d954f349341d28cd77ffdbf0','Three unglazed bisque-fired cups','Stoneware, 2026'],
+    ['Yellow teapot','Cups & bowls',['cream-teapot-lid-on','cream-teapot-open'],['Yellow-glazed teapot with its lid on','Yellow-glazed teapot with its lid off'],'Stoneware, 2026','show'],
+    ['Assorted mugs with square handle shape','Mugs','assorted-square-handle-mugs','Three mugs with square handles in green-blue, yellow and dark green glazes','Stoneware, 2026']
+  ];
+  var cats=['All','Mugs','Cups & bowls','Plates'], cur='All';
+  var tabs=document.getElementById('tabs'), gal=document.getElementById('gal');
+  function esc(s){return s.replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;')}
+  function slides(ids,alts,big){
+    var im=ids.map(function(id,i){return '<img loading="lazy" class="'+(i?'':'on')+'" src="images/'+id+'.jpg" alt="'+esc(alts[i]||alts[0])+'">'}).join('');
+    var dots=ids.map(function(_,i){return '<i class="'+(i?'':'on')+'"></i>'}).join('');
+    return '<div class="slides'+(big?' big':'')+'" role="group" aria-roledescription="slideshow">'+im+'<button type="button" class="prev" aria-label="Previous photo">\u2039</button><button type="button" class="next" aria-label="Next photo">\u203A</button><div class="dots">'+dots+'</div></div>';
+  }
+  function slug(t){return t.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'')}
+  function find(sg){for(var i=0;i<P.length;i++)if(slug(P[i][0])===sg)return i;return -1}
+  function detail(p){return (p[1]?esc(p[1])+' · ':'')+(p[4]?esc(p[4]):'<span class="ph">[clay, glaze · year]</span>')}
+  document.addEventListener('click',function(e){
+    var b=e.target.closest('.slides button');
+    if(b){
+      var sl=b.parentNode, im=sl.querySelectorAll('img'), dt=sl.querySelectorAll('.dots i'), k=0;
+      for(var n=0;n<im.length;n++) if(im[n].classList.contains('on')) k=n;
+      var nk=(k+(b.classList.contains('next')?1:-1)+im.length)%im.length;
+      im[k].classList.remove('on'); dt[k].classList.remove('on'); im[nk].classList.add('on'); dt[nk].classList.add('on');
+      return;
+    }
+    if(e.target.closest('a,button'))return;
+    var c=e.target.closest('.card[data-slug]');
+    if(c) location.hash='p-'+c.getAttribute('data-slug');
+  });
+  function draw(){
+    tabs.innerHTML=cats.map(function(c){return '<button type="button" aria-pressed="'+(c===cur)+'" data-c="'+esc(c)+'">'+esc(c)+'</button>'}).join('');
+    gal.innerHTML=P.filter(function(p){return cur==='All'||p[1]===cur}).map(function(p){
+      var ids=[].concat(p[2]),alts=[].concat(p[3]);var im=ids.map(function(id,i){return '<img loading="lazy" src="images/'+id+'.jpg" alt="'+esc(alts[i]||alts[0])+'">'}).join('');
+      var sg=slug(p[0]);
+      return '<div class="card" data-slug="'+sg+'">'+(ids.length>1?(p[5]==='show'?slides(ids,alts):'<div class="pair">'+im+'</div>'):im)+'<div><h3><a href="#p-'+sg+'">'+esc(p[0])+'</a></h3><small>'+detail(p)+'</small></div></div>';
+    }).join('');
+  }
+  tabs.addEventListener('click',function(e){var b=e.target.closest('button');if(b){cur=b.getAttribute('data-c');draw()}});
+  draw();
+  var body=document.getElementById('piece-body');
+  function showPiece(i){
+    var p=P[i], ids=[].concat(p[2]), alts=[].concat(p[3]);
+    var media=ids.length>1?slides(ids,alts,true):'<div class="one"><img src="images/'+ids[0]+'.jpg" alt="'+esc(alts[0])+'"></div>';
+    var pv=P[(i-1+P.length)%P.length], nx=P[(i+1)%P.length];
+    body.innerHTML='<a class="back" href="#gallery">← Back to gallery</a><div class="pg"><div class="media">'+media+'</div><div class="info2"><h1>'+esc(p[0])+'</h1><p class="meta">'+detail(p)+'</p><div class="pn"><a href="#p-'+slug(pv[0])+'">← '+esc(pv[0])+'</a><a href="#p-'+slug(nx[0])+'">'+esc(nx[0])+' →</a></div></div></div>';
+    document.title=p[0]+' – Days Designs';
+  }
+  var names=['home','gallery','shop','about'];
+  function route(){
+    var h=(location.hash||'#home').slice(1), view=h, nav=h;
+    if(h.indexOf('p-')===0){var i=find(h.slice(2)); if(i>=0){showPiece(i);view='piece';nav='gallery'}else{view=nav='gallery'}}
+    else if(names.indexOf(h)<0){view=nav='home'}
+    if(view!=='piece')document.title='Days Designs';
+    names.concat('piece').forEach(function(n){document.getElementById('v-'+n).classList.toggle('on',n===view)});
+    names.forEach(function(n){
+      var a=document.querySelector('nav a[data-n="'+n+'"]'); if(n===nav)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
+    });
+    window.scrollTo(0,0);
+  }
+  window.addEventListener('hashchange',route); route();
+})();
+</script>

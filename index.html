@@ -1,3 +1,5 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Days Designs</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@400;500;600;700&family=Caveat:wght@600;700&display=swap">
 <style>
@@ -247,7 +249,11 @@ footer a{color:var(--deep-ink)} footer a:hover{color:var(--deep-ink);text-decora
     ['Matching leaf-carved mugs','Mugs','matching-leaf-carved-mugs','Two blue mugs of different sizes, each carved with leaves','Blue, vary in size, 2026'],
     ['Travel mug','Mugs','c4da717e89732d2095762b63c4bd64c8','Travel mug in a mottled blue glaze','Blue, white inside, 2026'],
     ['Blue mug','Mugs','9f1bec7230d51bc025f9d196738118fa','Mug in a mottled blue glaze','Stoneware, 2026'],
+    ['Blue mugs','Mugs',['blue-mugs-trio','blue-mug-front','blue-mugs-top','blue-mug-side'],['Three blue mugs with white interiors, lined up on a neutral backdrop','Blue mug with a white interior, seen from the front','Two blue mugs seen from above, showing their white interiors and handles','Blue mug with a white interior and a looped handle'],'Homemade glaze','show'],
+    ['Test tiles','',['test-tiles-four','test-tiles-two'],['Four glaze test tiles standing in a row, three blue and one green, each glazed on the top half with bare clay below','Two blue glaze test tiles side by side, glazed on the top half with bare clay below'],'Homemade glaze','show'],
+    ['Blueish red mug','Mugs',['blueish-red-mug-top','blueish-red-mug-front'],['Mug in a mottled blue and purple glaze with a red-brown rim, seen from above','Mug in a mottled blue and purple glaze with a red-brown rim and a looped handle'],'Stoneware, 2026','show'],
     ['Small dish','Cups & bowls','93b6f15dfa02f1bd1a03fe3fdc0d57c3','Small dish with a blue-violet glaze and spiral center','Stoneware, 2026'],
+    ['Small dish','Cups & bowls',['small-dish-angle','small-dish-top'],['Small dish with a glossy blue-violet glaze, brown rim and spiral rings in the center','Small dish seen from a slightly higher angle, showing the spiral rings and brown speckles'],'Stoneware, 2026','show'],
     ['Mug with carved leaves','Mugs',['7f85b00a5acf4fdb8302d07a70ad2779','12e71e35249572700cc144947c7f8801'],['Mug with carved leaves under a cream glaze','Mug with carved leaves on its side showing the foot and maker’s mark'],'Stoneware, 2026'],
     ['Red mug','Mugs','75e48403429501b9b97cd40240146d03','Mug with a speckled red and pink glaze','Stoneware, 2026'],
     ['Pink mug','Mugs','07a5008e1a9830cba1135cd143406522','Mug in a soft speckled pink glaze','Stoneware, 2026'],
@@ -255,6 +261,7 @@ footer a{color:var(--deep-ink)} footer a:hover{color:var(--deep-ink);text-decora
     ['Yellow teapot','Cups & bowls',['cream-teapot-lid-on','cream-teapot-open'],['Yellow-glazed teapot with its lid on','Yellow-glazed teapot with its lid off'],'Stoneware, 2026','show'],
     ['Assorted mugs with square handle shape','Mugs','assorted-square-handle-mugs','Three mugs with square handles in green-blue, yellow and dark green glazes','Stoneware, 2026']
   ];
+  var seen={};P.forEach(function(p){var b=p[0].toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,''),n=seen[b]=(seen[b]||0)+1;p.sg=n>1?b+'-'+n:b});
   var cats=['All','Mugs','Cups & bowls','Plates'], cur='All';
   var tabs=document.getElementById('tabs'), gal=document.getElementById('gal');
   function esc(s){return s.replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;')}
@@ -264,7 +271,7 @@ footer a{color:var(--deep-ink)} footer a:hover{color:var(--deep-ink);text-decora
     return '<div class="slides'+(big?' big':'')+'" role="group" aria-roledescription="slideshow">'+im+'<button type="button" class="prev" aria-label="Previous photo">\u2039</button><button type="button" class="next" aria-label="Next photo">\u203A</button><div class="dots">'+dots+'</div></div>';
   }
   function slug(t){return t.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'')}
-  function find(sg){for(var i=0;i<P.length;i++)if(slug(P[i][0])===sg)return i;return -1}
+  function find(sg){for(var i=0;i<P.length;i++)if(P[i].sg===sg)return i;return -1}
   function detail(p){return (p[1]?esc(p[1])+' · ':'')+(p[4]?esc(p[4]):'<span class="ph">[clay, glaze · year]</span>')}
   document.addEventListener('click',function(e){
     var b=e.target.closest('.slides button');
@@ -283,7 +290,7 @@ footer a{color:var(--deep-ink)} footer a:hover{color:var(--deep-ink);text-decora
     tabs.innerHTML=cats.map(function(c){return '<button type="button" aria-pressed="'+(c===cur)+'" data-c="'+esc(c)+'">'+esc(c)+'</button>'}).join('');
     gal.innerHTML=P.filter(function(p){return cur==='All'||p[1]===cur}).map(function(p){
       var ids=[].concat(p[2]),alts=[].concat(p[3]);var im=ids.map(function(id,i){return '<img loading="lazy" src="images/'+id+'.jpg" alt="'+esc(alts[i]||alts[0])+'">'}).join('');
-      var sg=slug(p[0]);
+      var sg=p.sg;
       return '<div class="card" data-slug="'+sg+'">'+(ids.length>1?(p[5]==='show'?slides(ids,alts):'<div class="pair">'+im+'</div>'):im)+'<div><h3><a href="#p-'+sg+'">'+esc(p[0])+'</a></h3><small>'+detail(p)+'</small></div></div>';
     }).join('');
   }
@@ -294,7 +301,7 @@ footer a{color:var(--deep-ink)} footer a:hover{color:var(--deep-ink);text-decora
     var p=P[i], ids=[].concat(p[2]), alts=[].concat(p[3]);
     var media=ids.length>1?slides(ids,alts,true):'<div class="one"><img src="images/'+ids[0]+'.jpg" alt="'+esc(alts[0])+'"></div>';
     var pv=P[(i-1+P.length)%P.length], nx=P[(i+1)%P.length];
-    body.innerHTML='<a class="back" href="#gallery">← Back to gallery</a><div class="pg"><div class="media">'+media+'</div><div class="info2"><h1>'+esc(p[0])+'</h1><p class="meta">'+detail(p)+'</p><div class="pn"><a href="#p-'+slug(pv[0])+'">← '+esc(pv[0])+'</a><a href="#p-'+slug(nx[0])+'">'+esc(nx[0])+' →</a></div></div></div>';
+    body.innerHTML='<a class="back" href="#gallery">← Back to gallery</a><div class="pg"><div class="media">'+media+'</div><div class="info2"><h1>'+esc(p[0])+'</h1><p class="meta">'+detail(p)+'</p><div class="pn"><a href="#p-'+pv.sg+'">← '+esc(pv[0])+'</a><a href="#p-'+nx.sg+'">'+esc(nx[0])+' →</a></div></div></div>';
     document.title=p[0]+' – Days Designs';
   }
   var names=['home','gallery','shop','about'];
